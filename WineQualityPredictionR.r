@@ -43,10 +43,10 @@ ggsave("plots/quality_distribution.png", quality_dist_plot, width = 6, height = 
 
 draw_hist <- function(dataframe, variable)
 {
-  # Save histogram definition to the plot variable
-  plot <- ggplot(data = dataframe, aes(x = variable)) + 
+  var_name <- deparse(substitute(variable))
+  plot <- ggplot(data = dataframe, aes(x = .data[[var_name]])) + 
     geom_histogram(color = 'black', fill = '#099DD9') +
-    xlab(deparse(substitute(variable)))
+    xlab(var_name)
   return(plot)
 }
 
@@ -296,8 +296,8 @@ pred_quality_tree_cp
 ###########
 # Comparing the models on RMSE, MAE, and correlation (see metrics_df above),
 # the model with the lower RMSE/MAE and higher correlation is the better
-# performer on unseen test data. Update this note with your actual result,
-# e.g.:
+# performer on unseen test data. 
+
 # "The GAM model outperformed the regression tree, achieving a lower RMSE
 #  and higher correlation with true wine quality scores, suggesting that
 #  smooth non-linear relationships (e.g. between alcohol content and
